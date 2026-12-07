@@ -1,0 +1,27 @@
+{
+  "name": "zurta",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZURTA! — Зур. Таа. Инээлд. Multiplayer party drawing & guessing web game.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @zurta/server\" \"npm run dev -w @zurta/web\"",
+    "dev:server": "npm run dev -w @zurta/server",
+    "dev:web": "npm run dev -w @zurta/web",
+    "build": "npm run build -w @zurta/shared && npm run build -w @zurta/server && npm run build -w @zurta/web",
+    "test": "npm run test -w @zurta/server",
+    "typecheck": "npm run typecheck -w @zurta/shared && npm run typecheck -w @zurta/server && npm run typecheck -w @zurta/web",
+    "db:migrate": "npm run db:migrate -w @zurta/server",
+    "db:seed": "npm run db:seed -w @zurta/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

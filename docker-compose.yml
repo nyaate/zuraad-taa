@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zurta-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: zurta
+      POSTGRES_PASSWORD: zurta
+      POSTGRES_DB: zurta
+    ports:
+      - "5432:5432"
+    volumes:
+      - zurta_pgdata:/var/lib/postgresql/data
+
+volumes:
+  zurta_pgdata:
